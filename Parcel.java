@@ -1,0 +1,139 @@
+//mari
+
+public class Parcel {
+    private String id;
+    private double weight;
+    private Address origin;
+    private  Address destination;
+    private double value;
+    private Size size;
+    private boolean delivered ;
+
+    private final double DEFAULT_VOLUME = 8000;// AMYRHING BIGGER THAN A BOX 20x20x20 GETS A FEE
+    private final double BASE_DISTANCE_FEE = 500;
+    private final double EXTRA_SIZE_FEE = 200;
+    private final double WEIGHT_FEE_INCREMENT = 100;
+    private final double WEIGHT_FEE = 50;
+    
+
+    public Parcel(String id, double weight, Address origin, Address destination, double value, Size size) {
+       
+
+        this.id = required(id, "Required id invalid");
+        this.weight = required(weight, "Weight invalid");
+        this.origin = (Address)required(origin, "Required origin invalid");
+        this.destination = (Address)required(destination, "Required destination invalid");
+        this.value = required(value, "Required value invalid");
+        this.size = (Size)required(size, "Required size invalid");
+        this.delivered = false;
+    }
+
+    public String required(String attribute,String error){
+
+        if(attribute == null || attribute.isBlank()){
+        throw new IllegalArgumentException(error);
+        }
+        return attribute;
+    }
+
+    public double required(double attribute, String error){
+
+        if(attribute <= 0){
+        throw new IllegalArgumentException(error);
+        }
+        return attribute;
+
+    }
+
+    public Object required(Object attribute , String error){
+        
+        if(attribute == null){
+        throw new IllegalArgumentException(error);
+        }
+        return attribute;
+
+
+    } 
+
+    public String getId() {
+        return id;
+    }
+
+
+    public double getWeight() {
+        return weight;
+    }
+
+
+    public Address getOrigin() {
+        return origin;
+    }
+
+
+    public Address getDestination() {
+        return destination;
+    }
+
+
+    public double getValue() {
+        return value;
+    }
+
+
+    public Size getSize() {
+        return size;
+    }
+
+
+    public boolean isDelivered() {
+        return delivered;
+    }
+
+// make a method called deliver that sets the attribute deliverd to true 
+//do not allow the parcel to be deliverd twice 
+
+    public boolean deliver(){
+        if(delivered == true){
+            //System.out.println ("It has been delievrd once");
+
+            return false;
+        }
+        delivered = true;
+        return true;
+    
+    }
+
+    // get the price of felivery of the parcel
+    
+    //price
+    //  + 500lek(fiksed distance price ) 
+    // + weight (50lek extra per cdo 100g extra ) 
+    // + size (extra fees per size of box )
+
+
+    
+    public double getPrice(){
+        double distanceFee = BASE_DISTANCE_FEE;
+        double sizeFee = 0;
+        if (this.size.getVolume() > DEFAULT_VOLUME){
+            sizeFee = EXTRA_SIZE_FEE;
+        }
+
+        double weightFee = 0;
+        if (this.weight > WEIGHT_FEE_INCREMENT){
+            weightFee = (this.weight % WEIGHT_FEE_INCREMENT)*WEIGHT_FEE;
+        }
+        return distanceFee + sizeFee + weightFee;
+    }
+
+
+
+
+
+    
+    
+
+
+
+    
+}
