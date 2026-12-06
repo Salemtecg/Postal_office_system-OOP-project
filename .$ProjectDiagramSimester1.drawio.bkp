@@ -1,0 +1,110 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="kVoz9JcSIKioDn1aosZs">
+    <mxGraphModel dx="1661" dy="2140" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-22" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="567" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-23" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=none;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-36" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="686.06" y="462.65" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-4" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Package&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- id: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- weight: double&lt;br&gt;- origin: Address&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- destination: Address&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- value: double&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- size: Size&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- delivered: bool&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ getPrice(): double&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="170" width="128" x="588" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-21" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="797" y="597.92" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-5" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Address&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- state: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- city: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- postal_code: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- street_name: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- house_number: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="133" x="752" y="572" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Letter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- stamped: boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="56" width="113" x="681" y="839" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-19" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Special Package&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- type: String [&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Hazardus,&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Fragile,&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Luxury,&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Food_ITEM&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;]&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="125" width="106" x="552" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-24" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990099);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Driver&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maxLetters: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maxPackages: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maxSpecialPackages: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maxWeight: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- letterList: List&amp;lt;String&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- PackageList: List&amp;lt;String&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- SpecialPackageList: List&amp;lt;String&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ deliver( String packageId)&lt;span style=&quot;background-color: transparent;&quot;&gt;Person&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="187" width="199" x="1201" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-38" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-25" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-40" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-25" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-25" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990099);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Person&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;- name: String&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;- surname: String&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;- id: String&lt;/p&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="106" x="1463" y="137" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-28" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#CC0000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BankAccount&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- balance: double&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ deposit(): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ withdraw(): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="160" x="725" y="-36" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-31" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-29" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="675" y="408.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-33" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-29" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-29" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PostOffice&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- clientList: List&amp;lt;Client&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- bankAccount: BankAccount&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- wearhouse: Wearhouse&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addPackage(): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addDriver(): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ add Client(): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="143" width="170" x="590" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-41" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-30" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150.76" y="406.76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-30" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#660066);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Wearhouse&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- packageList: List&amp;lt;Package&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- driverList: List&amp;lt;Driver&amp;gt;&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maxCapacity: double&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ acceptPackage( Package p ): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ assignPackage(): boolean&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ canFit( Package p) : boolean&lt;/p&gt;" vertex="1">
+          <mxGeometry height="187" width="228" x="861" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-43" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-39" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-39" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990099);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Client&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- PackageList: List&amp;lt;String&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="78" width="154" x="1214" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-42" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="90" width="369.99563916494105" x="55" y="-232" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-1" parent="QNPIKwvsEq8jr2UVh7Q1-42" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 26px;&quot;&gt;UPS - Ur a Piece of Shit&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="310" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-2" parent="QNPIKwvsEq8jr2UVh7Q1-42" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;rotation=-15;" value="Actor" vertex="1">
+          <mxGeometry height="40" width="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-3" parent="QNPIKwvsEq8jr2UVh7Q1-42" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;rotation=15;" value="Actor" vertex="1">
+          <mxGeometry height="40" width="20" x="349.99563916494105" y="19.996706976806564" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-48" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-45" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-45" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#660066);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Console&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;1. List all Packages ( Filters )&lt;/p&gt;&lt;div&gt;2. Add Client&lt;br&gt;&lt;div&gt;2. Add Package&lt;/div&gt;&lt;div&gt;3. Add Driver&lt;/div&gt;&lt;div&gt;3. Delegate Package ( assign to driver)&lt;/div&gt;&lt;div&gt;4. Ship Package ( mark as completed )&lt;/div&gt;&lt;div&gt;5. List Clients&lt;/div&gt;&lt;div&gt;6. Refund&lt;/div&gt;&lt;div&gt;7. View Stats&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;0. Quit&lt;/div&gt;&lt;/div&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="232" width="190" x="284" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-58" edge="1" parent="1" source="QNPIKwvsEq8jr2UVh7Q1-57" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#000000,#FFFFFF);" target="QNPIKwvsEq8jr2UVh7Q1-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="QNPIKwvsEq8jr2UVh7Q1-57" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=light-dark(#d5e8d4, #000000);gradientColor=none;strokeColor=light-dark(#82B366,#990000);strokeWidth=5;fillStyle=solid;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Size&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- height: double&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- width: double&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- length: double&lt;/p&gt;" vertex="1">
+          <mxGeometry height="83" width="94" x="402" y="599" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
