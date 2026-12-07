@@ -65,6 +65,15 @@ public class Address{
     public void setStreet_name(String street_name) {
         this.street_name = street_name;
     }
+//done so it wont print our gibberish to the consel when printed in main
+    @Override
+    public String toString() {
+        return ""+ this.state 
+        + "," + this.city 
+        + "," + this.postal_code 
+        + "," + this.street_name 
+        +","+ this.house_number;
+    }
 }
 
 
