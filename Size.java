@@ -35,4 +35,12 @@ public class Size {
         return volume;
 
     }
+//done so it wont print our gibberish to the consel when printed in main
+
+    @Override
+    public String toString() {
+        return ""+ this.height
+        + "," + this.width 
+        + "," + this.length;
+    }
 }

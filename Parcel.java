@@ -27,7 +27,7 @@ public class Parcel {
         this.size = (Size)required(size, "Required size invalid");
         this.delivered = false;
     }
-
+//overide for strings
     public String required(String attribute,String error){
 
         if(attribute == null || attribute.isBlank()){
@@ -35,7 +35,7 @@ public class Parcel {
         }
         return attribute;
     }
-
+//overide for non string objects
     public double required(double attribute, String error){
 
         if(attribute <= 0){
@@ -44,7 +44,7 @@ public class Parcel {
         return attribute;
 
     }
-
+//overide for non string objects 
     public Object required(Object attribute , String error){
         
         if(attribute == null){
@@ -103,7 +103,7 @@ public class Parcel {
     
     }
 
-    // get the price of felivery of the parcel
+    // get the price of delivery of the parcel
     
     //price
     //  + 500lek(fiksed distance price ) 
@@ -112,7 +112,7 @@ public class Parcel {
 
 
     
-    public double getPrice(){
+    public double getShippingPrice(){
         double distanceFee = BASE_DISTANCE_FEE;
         double sizeFee = 0;
         if (this.size.getVolume() > DEFAULT_VOLUME){
@@ -126,8 +126,18 @@ public class Parcel {
         return distanceFee + sizeFee + weightFee;
     }
 
-
-
+    //print all the inof about the class 
+    @Override
+    public String toString() {
+        return "ID: "+this.id 
+        + " Weight: " + this.weight 
+        + " Value: " +this.value 
+        +" Size: " + this.size 
+        + " From: " +this.origin 
+        + " To: " + this.destination 
+        + " parcel deliverd: " + this.delivered 
+        + " shipping price: " + this.getShippingPrice();
+    }
 
 
     
