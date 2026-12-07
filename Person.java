@@ -1,23 +1,37 @@
-/*
- * Person
- */
+
 public abstract class Person {
 
-    private static final int ID_MIN_LENGTH = 5;
+    public static final int ID_MIN_LENGTH = 5;
 
     private String name;
     private String surname;
     private final String id;
-    private static int avaliableIdCounter = 0;
+    public static int avaliableIdCounter = 0;
 
     public Person(String name, String surname) {
         this.name = name;
         this.surname = surname;
-        this.id = "P-" + zeroFill(avaliableIdCounter, ID_MIN_LENGTH);
+        this.id = generateId();
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    protected String generateId() {
+        return "P";
     }
 
     // Used to add zeros to the start of the id so all ids have the same length
-    private static String zeroFill(int value, int length) {
+    protected static String zeroFill(int value, int length) {
 
         String valueString = String.valueOf(value);
         int valueLength = valueString.length();
@@ -35,5 +49,20 @@ public abstract class Person {
         return this.getClass() + " (" + this.id + ") " + this.name + " " + this.surname;
     }
 
-    // TODO: Equals Overide
+    @Override
+    public boolean equals(Object obj) {
+        // Reject null
+        if (obj == null) {
+            return false;
+        }
+
+        // Reject non Person classes
+        if (!(obj instanceof Person)) {
+            return false;
+        }
+
+        Person person = (Person) obj;
+        // Only equal if the id matches
+        return person.getId().equals(this.id);
+    }
 }
