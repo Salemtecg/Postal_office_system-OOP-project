@@ -126,6 +126,20 @@ public class Parcel {
         return distanceFee + sizeFee + weightFee;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if(obj == null){
+            return false;
+        }
+        if(!(obj instanceof Parcel)){
+            return false;
+        }
+
+        Parcel objParcel = (Parcel)obj;
+        
+            return objParcel.getId().equals(this.id);
+    }
+
     //print all the inof about the class 
     @Override
     public String toString() {

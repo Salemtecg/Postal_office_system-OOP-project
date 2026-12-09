@@ -65,6 +65,23 @@ public class Address{
     public void setStreet_name(String street_name) {
         this.street_name = street_name;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(obj == null){
+            return false;
+        }
+        if(!(obj instanceof Address)){
+            return false;
+        }
+        
+        Address objAddress = (Address)obj;
+        
+        //done this way to avoid checking each feild individualy
+        return objAddress.toString().equals(this.toString());
+
+        
+    }
 //done so it wont print our gibberish to the consel when printed in main
     @Override
     public String toString() {
