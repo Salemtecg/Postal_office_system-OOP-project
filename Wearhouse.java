@@ -8,6 +8,20 @@ public class Wearhouse {
 
     public Wearhouse(double maxCapacityVolume) {
         this.maxCapacityVolume = maxCapacityVolume;
+        parcelList.add(new Parcel(
+                "P-00000",
+                340,
+                new Address("Albania", "Tirana", "0423", "Shkoze", "323"),
+                new Address("Albania", "Tirana", "6405", "Allias", "9605"),
+                5493,
+                new Size(20, 30, 40)));
+        parcelList.add(new Parcel(
+                "P-00000",
+                500,
+                new Address("Albania", "Tirana", "0423", "Allias", "323"),
+                new Address("Albania", "Tirana", "6405", "Shkoze", "9605"),
+                5493,
+                new Size(20, 30, 40)));
     }
 
     public List<Parcel> getParcelList() {

@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="kVoz9JcSIKioDn1aosZs">
-    <mxGraphModel dx="-410" dy="1921" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1455" dy="3675" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -145,7 +145,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="92ulafzV9i2aYjA-1LHt-41" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e51400;fontColor=#ffffff;strokeColor=#B20000;" value="PostalOffice" vertex="1">
-          <mxGeometry height="316" width="268" x="1474" y="-799" as="geometry" />
+          <mxGeometry height="282" width="268" x="1474" y="-799" as="geometry" />
         </mxCell>
         <mxCell id="92ulafzV9i2aYjA-1LHt-42" parent="92ulafzV9i2aYjA-1LHt-41" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- bankAccount: BankAccount&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(153, 153, 153));&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Cannot be null&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- clientList: List&amp;lt;Client&amp;gt;&amp;nbsp;&lt;/div&gt;&lt;div&gt;- supervisor: Supervisor&lt;/div&gt;" vertex="1">
           <mxGeometry height="81" width="268" y="26" as="geometry" />
@@ -153,8 +153,8 @@
         <mxCell id="92ulafzV9i2aYjA-1LHt-43" parent="92ulafzV9i2aYjA-1LHt-41" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="268" y="107" as="geometry" />
         </mxCell>
-        <mxCell id="92ulafzV9i2aYjA-1LHt-44" parent="92ulafzV9i2aYjA-1LHt-41" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ PostalOffice( bankAccount: BankAccount, &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;wearhouse:Wearhouse)&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addClient( ) TODO: boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addParcel( weight: double, value: dobule, size:&amp;nbsp; Size, from: Address, to: Address ): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(153, 153, 153));&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Make sure the wearhouse accepts it&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(153, 153, 153));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addDriver( ) TODO: boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ toString(): String&lt;/div&gt;" vertex="1">
-          <mxGeometry height="201" width="268" y="115" as="geometry" />
+        <mxCell id="92ulafzV9i2aYjA-1LHt-44" parent="92ulafzV9i2aYjA-1LHt-41" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ PostalOffice( bankAccount: BankAccount, &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;wearhouse:Wearhouse)&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addClient( ) TODO: boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addParcel( weight: double, value: dobule, size:&amp;nbsp; Size, from: Address, to: Address ): boolean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(153, 153, 153));&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Make sure the wearhouse accepts it&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(153, 153, 153));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ addDriver( ) TODO: boolean&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="167" width="268" y="115" as="geometry" />
         </mxCell>
         <mxCell id="92ulafzV9i2aYjA-1LHt-46" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" value="Person" vertex="1">
           <mxGeometry height="364" width="268" x="2522" y="-483" as="geometry" />
@@ -355,16 +355,16 @@
           <mxGeometry height="83" width="94" x="172" y="590" as="geometry" />
         </mxCell>
         <mxCell id="rHYb1oCWbCoUAwJrOuPk-6" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#76608a;fontColor=#ffffff;strokeColor=#432D57;" value="PostConsole" vertex="1">
-          <mxGeometry height="300" width="160" x="1169" y="-761" as="geometry" />
+          <mxGeometry height="300" width="208" x="1169" y="-761" as="geometry" />
         </mxCell>
         <mxCell id="rHYb1oCWbCoUAwJrOuPk-7" parent="rHYb1oCWbCoUAwJrOuPk-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ postalOffice: PostalOffice&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="117" width="160" y="26" as="geometry" />
+          <mxGeometry height="117" width="208" y="26" as="geometry" />
         </mxCell>
         <mxCell id="rHYb1oCWbCoUAwJrOuPk-8" parent="rHYb1oCWbCoUAwJrOuPk-6" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="160" y="143" as="geometry" />
+          <mxGeometry height="8" width="208" y="143" as="geometry" />
         </mxCell>
-        <mxCell id="rHYb1oCWbCoUAwJrOuPk-9" parent="rHYb1oCWbCoUAwJrOuPk-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ printMenu(): void" vertex="1">
-          <mxGeometry height="149" width="160" y="151" as="geometry" />
+        <mxCell id="rHYb1oCWbCoUAwJrOuPk-9" parent="rHYb1oCWbCoUAwJrOuPk-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ printMenu(): void&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;For Marina:&lt;/div&gt;&lt;div&gt;+ printParcelsByValue()&lt;/div&gt;&lt;div&gt;+ printParcelsByWeight()&lt;/div&gt;&lt;div&gt;+ printParcelsBySize()&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ printClientsByNuberOfParcels()&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ printDriversByNunberOfParcels()&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="149" width="208" y="151" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

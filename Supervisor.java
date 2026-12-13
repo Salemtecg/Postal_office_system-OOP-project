@@ -7,9 +7,8 @@ public class Supervisor {
     private List<Driver> driverList = new ArrayList<Driver>();
     private Wearhouse wearhouse;
 
-    public Supervisor(int maxEmployees, List<Driver> driverList, Wearhouse wearhouse) {
+    public Supervisor(int maxEmployees, Wearhouse wearhouse) {
         this.maxEmployees = maxEmployees;
-        this.driverList = driverList;
         this.wearhouse = wearhouse;
     }
 
@@ -19,6 +18,10 @@ public class Supervisor {
 
     public List<Driver> getDriverList() {
         return List.copyOf(driverList);
+    }
+
+    public List<Parcel> getParcelList() {
+        return this.wearhouse.getParcelList();
     }
 
     public Wearhouse getWearhouse() {
@@ -86,4 +89,9 @@ public class Supervisor {
         return true;
 
     };
+
+    public boolean addParcel(Parcel parcel) {
+        return this.wearhouse.addParcel(parcel);
+    };
+
 }
