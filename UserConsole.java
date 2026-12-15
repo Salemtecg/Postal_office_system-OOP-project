@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -13,7 +15,7 @@ public class UserConsole {
 
     public void run() {
         boolean running = true;
-
+        printParcleByValue();
         do {
             this.printMenu();
             int userInput = this.input.nextInt();
@@ -117,7 +119,7 @@ public class UserConsole {
         double length = this.input.nextDouble();
         Size size = new Size(width, height, length);
 
-        Parcel newParcel = new Parcel("P-00001", weight, origin, destination, value, size);
+        Parcel newParcel = new Parcel( weight, origin, destination, value, size);
         return this.postalOffice.addParcel(newParcel);
     }
 
@@ -128,4 +130,21 @@ public class UserConsole {
             System.out.println(parcel);
         }
     }
+
+    public void printParcleByValue(){
+
+        List<Parcel> parcels  = this.postalOffice.getSupervisor().getWearhouse().getParcelList();
+        List<Parcel> sortedParcels = new  ArrayList <Parcel>(parcels);
+        Collections.sort(sortedParcels);
+
+
+        for (Parcel parcel : sortedParcels) {
+            System.out.println(parcel);
+        }
+
+
+
+
+    }
+
 }

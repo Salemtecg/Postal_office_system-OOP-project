@@ -1,6 +1,6 @@
 //mari
 
-public class Parcel {
+public class Parcel implements Comparable<Parcel>{
     private String id;
     private double weight;
     private Address origin;
@@ -9,17 +9,18 @@ public class Parcel {
     private Size size;
     private boolean delivered ;
 
-    private final double DEFAULT_VOLUME = 8000;// AMYRHING BIGGER THAN A BOX 20x20x20 GETS A FEE
+    private final double DEFAULT_VOLUME = 8000;// ANYRHING BIGGER THAN A BOX 20x20x20 GETS A FEE
     private final double BASE_DISTANCE_FEE = 500;
     private final double EXTRA_SIZE_FEE = 200;
     private final double WEIGHT_FEE_INCREMENT = 100;
     private final double WEIGHT_FEE = 50;
     
+    private static int idCount = 0;
 
-    public Parcel(String id, double weight, Address origin, Address destination, double value, Size size) {
+    public Parcel( double weight, Address origin, Address destination, double value, Size size) {
        
+        this.id = "" +idCount++;
 
-        this.id = required(id, "Required id invalid");
         this.weight = required(weight, "Weight invalid");
         this.origin = (Address)required(origin, "Required origin invalid");
         this.destination = (Address)required(destination, "Required destination invalid");
@@ -152,6 +153,23 @@ public class Parcel {
         + " parcel deliverd: " + this.delivered 
         + " shipping price: " + this.getShippingPrice();
     }
+
+    //impementing the comparable interface
+    @Override
+    public int compareTo(Parcel otherParcel) {
+        if(this.value > otherParcel.getValue()){
+            return -1;
+        }
+        if(this.value == otherParcel.getValue()){
+            return 0;
+        }
+        if(this.value < otherParcel.getValue()){
+            return 1;
+        }
+
+        return 0;
+    }
+    
 
 
     

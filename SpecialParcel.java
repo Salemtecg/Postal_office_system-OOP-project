@@ -2,9 +2,9 @@ public class SpecialParcel extends Parcel{
  
     private SpecialType type;
 
-    public SpecialParcel(String id, double weight, Address origin, Address destination, double value, Size size,SpecialType type) {
+    public SpecialParcel( double weight, Address origin, Address destination, double value, Size size,SpecialType type) {
 
-        super(id, weight, origin, destination, value, size);
+        super(weight, origin, destination, value, size);
         this.type = type;
 
     }
