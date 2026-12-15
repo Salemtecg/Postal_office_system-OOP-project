@@ -6,7 +6,8 @@ public class PostalApp {
 
         Wearhouse wearhouse = new Wearhouse(100000);
         Supervisor supervisor = new Supervisor(10, wearhouse);
-        PostalOffice office = new PostalOffice(supervisor);
+        BankAccount account = new BankAccount(123457890);
+        PostalOffice office = new PostalOffice(account,supervisor);
         Scanner input = new Scanner(System.in);
         UserConsole console = new UserConsole(office, input);
 

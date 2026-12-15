@@ -8,9 +8,8 @@ public class PostalOffice {
     private List<Client> clientList = new ArrayList<>();
     private Supervisor supervisor;
 
-    public PostalOffice(BankAccount bankAccount, List<Client> clientList, Supervisor supervisor){
+    public PostalOffice(BankAccount bankAccount, Supervisor supervisor){
         this.bankAccount = bankAccount;
-        this.clientList = clientList;
         this.supervisor = supervisor;
     }
     
