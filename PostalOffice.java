@@ -20,13 +20,9 @@ public class PostalOffice {
         return supervisor;
     }
 
-    public boolean addClient(String name, String surname) {
-        try {
-            Client newClient = new Client(name, surname);
-            clientList.add(newClient);
-        } catch (Exception e) {
-            System.out.println("You fucked up " + e);
-        }
+    public boolean addClient(Client client) {
+
+        this.clientList.add(client);
 
         return true;
 

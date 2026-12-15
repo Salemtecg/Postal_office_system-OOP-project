@@ -4,18 +4,14 @@ import java.util.List;
 public class Driver extends Person {
 
     private int maxLetters;
-    private int maxParcels;
-    private int maxSpecialParcels;
-    private int maxWeight;
+    private double maxWeight;
 
     private List<Parcel> parcelList = new ArrayList<Parcel>();
 
-    public Driver(String name, String surname, int maxLetters, int maxParcels, int maxWeight) {
+    public Driver(String name, String surname, int maxLetters, double maxWeight) {
 
         super(name, surname);
-
         this.maxLetters = maxLetters;
-        this.maxParcels = maxParcels;
         this.maxWeight = maxWeight;
 
     }
@@ -24,16 +20,26 @@ public class Driver extends Person {
         return maxLetters;
     }
 
-    public int getMaxParcels() {
-        return maxParcels;
-    }
-
-    public int getMaxSpecialParcels() {
-        return maxSpecialParcels;
-    }
-
-    public int getMaxWeight() {
+    public double getMaxWeight() {
         return maxWeight;
+    }
+
+    public double getWeight() {
+        double total = 0;
+        for (Parcel parcel : parcelList) {
+            total += parcel.getWeight();
+        }
+        return total;
+    }
+
+    public int getLetterCount() {
+        int letterCount = 0;
+        for (Parcel parcel : parcelList) {
+            if (parcel instanceof Letter) {
+                letterCount++;
+            }
+        }
+        return letterCount;
     }
 
     public List<Parcel> getParcelList() {
@@ -52,7 +58,19 @@ public class Driver extends Person {
             return false;
         }
 
-        return false;
+        // Cant hold if exeds max weight
+        if (this.getWeight() + parcel.getWeight() > this.maxWeight) {
+            return false;
+        }
+
+        // Cant hold if exeds max letters
+        if (parcel instanceof Letter && this.getLetterCount() == maxLetters) {
+            return false;
+        }
+
+        this.parcelList.add(parcel);
+
+        return true;
     }
 
     @Override
@@ -62,11 +80,9 @@ public class Driver extends Person {
 
     @Override
     public String toString() {
-        return "Driver (" + super.getId()
-                + ") Parcel limits: " + getMaxLetters() + "L "
-                + getMaxParcels() + "P "
-                + getMaxSpecialParcels() + "SP "
-                + this.parcelList.size() + " total Parcels";
+        return super.getName() + " " + super.getSurname() + " (" + super.getId()
+                + ") Max Letters: " + getMaxLetters() + " Max Weight: " + getMaxWeight() + " "
+                + this.parcelList.size() + " Parcels";
     }
 
 }

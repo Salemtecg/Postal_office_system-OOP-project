@@ -15,7 +15,6 @@ public class UserConsole {
 
     public void run() {
         boolean running = true;
-        printParcleByValue();
         do {
             this.printMenu();
             int userInput = this.input.nextInt();
@@ -49,38 +48,6 @@ public class UserConsole {
                         Your Choice: """);
     }
 
-    public void printAddMenu() {
-        System.out.printf("""
-
-
-
-                ---=== Add ===---
-                1. Parcel
-                2. Client
-                3. Driver
-
-                0. Quit
-
-                Your choice: """);
-
-    }
-
-    public void printListMenu() {
-        System.out.printf("""
-
-
-
-                ---=== List ===---
-                1. Parcels
-                2. Clients
-                3. Drivers
-
-                0. Quit
-
-                Your choice: """);
-
-    }
-
     public boolean handleInput(int userInput) {
         boolean closeFlag = true;
 
@@ -112,45 +79,52 @@ public class UserConsole {
         return closeFlag;
     };
 
+    // Adding
+
+    public void printAddMenu() {
+        System.out.printf("""
+
+
+
+                ---=== Add ===---
+                1. Parcel
+                2. Letter
+                3. Special Parcel
+                4. Client
+                5. Driver
+
+                0. Quit
+
+                Your choice: """);
+
+    }
+
     public boolean handleAddInput(int addUserInput) {
         switch (addUserInput) {
             case 1:
-                // Print Parcels
-                if (this.addNewParcel()) {
+                if (!this.addNewParcel()) {
                     System.out.println("Could not add Parcel!");
                 }
                 break;
             case 2:
-                // Print Clients
-                this.listClients();
+                if (!this.addNewLetter()) {
+                    System.out.println("Could not add Parcel!");
+                }
                 break;
             case 3:
-                // Print Drivers
-                this.listDrivers();
+                if (!this.addNewSpecialParcel()) {
+                    System.out.println("Could not add Parcel!");
+                }
                 break;
-            case 0:
-                return false;
-
-            default:
-                return false;
-        }
-        this.confirm();
-        return true;
-    }
-
-    public boolean handleListInput(int listUserInput) {
-        switch (listUserInput) {
-            case 1:
-                // Print Parcels
-                this.listParcels();
+            case 4:
+                if (!this.addNewClient()) {
+                    System.out.println("Could not add Client!");
+                }
                 break;
-            case 2:
-                // Print Clients
-                this.listClients();
-                break;
-            case 3:
-                // Print Drivers
-                this.listDrivers();
+            case 5:
+                if (!this.addNewDrivers()) {
+                    System.out.println("Could not add Client!");
+                }
                 break;
             case 0:
                 return false;
@@ -174,7 +148,6 @@ public class UserConsole {
         System.out.print("Origin (State City Postal_Code Street House_Number): ");
         String totalOriginAddress = this.input.nextLine();
         String[] originAddressParts = totalOriginAddress.split("\\s+");
-        System.out.println(originAddressParts.length);
 
         Address origin = new Address(originAddressParts[0], originAddressParts[1], originAddressParts[2],
                 originAddressParts[3], originAddressParts[4]);
@@ -199,6 +172,176 @@ public class UserConsole {
 
         Parcel newParcel = new Parcel(weight, origin, destination, value, size);
         return this.postalOffice.getSupervisor().getWearhouse().addParcel(newParcel);
+    }
+
+    public boolean addNewLetter() {
+        System.out.println("---=== Registering new Letter ===---\n");
+
+        this.input.nextLine();
+        // Get the Origin
+        System.out.print("Origin (State City Postal_Code Street House_Number): ");
+        String totalOriginAddress = this.input.nextLine();
+        String[] originAddressParts = totalOriginAddress.split("\\s+");
+
+        Address origin = new Address(originAddressParts[0], originAddressParts[1], originAddressParts[2],
+                originAddressParts[3], originAddressParts[4]);
+
+        // Get the Destination
+        System.out.print("Destination (State City Postal_Code Street House_Number): ");
+        String totalDestinationAddress = this.input.nextLine();
+        String[] destinationAddressParts = totalDestinationAddress.split("\\s+");
+        Address destination = new Address(destinationAddressParts[0], destinationAddressParts[1],
+                destinationAddressParts[2], destinationAddressParts[3], destinationAddressParts[4]);
+
+        Parcel newLetter = new Letter(origin, destination);
+        return this.postalOffice.getSupervisor().getWearhouse().addParcel(newLetter);
+    }
+
+    public boolean addNewSpecialParcel() {
+        System.out.println("---=== Registering new Special Parcel ===---\n");
+
+        // Get the weight
+        System.out.print("Weight (gr): ");
+        double weight = this.input.nextDouble();
+        this.input.nextLine();
+
+        // Get the Origin
+        System.out.print("Origin (State City Postal_Code Street House_Number): ");
+        String totalOriginAddress = this.input.nextLine();
+        String[] originAddressParts = totalOriginAddress.split("\\s+");
+
+        Address origin = new Address(originAddressParts[0], originAddressParts[1], originAddressParts[2],
+                originAddressParts[3], originAddressParts[4]);
+
+        // Get the Destination
+        System.out.print("Destination (State City Postal_Code Street House_Number): ");
+        String totalDestinationAddress = this.input.nextLine();
+        String[] destinationAddressParts = totalDestinationAddress.split("\\s+");
+        Address destination = new Address(destinationAddressParts[0], destinationAddressParts[1],
+                destinationAddressParts[2], destinationAddressParts[3], destinationAddressParts[4]);
+
+        // Get the Value
+        System.out.print("Approximate value of contents (LEK): ");
+        double value = this.input.nextDouble();
+
+        // Get the Size
+        System.out.print("Size (width, length, height)(cm): ");
+        double width = this.input.nextDouble();
+        double height = this.input.nextDouble();
+        double length = this.input.nextDouble();
+        Size size = new Size(width, height, length);
+
+        System.out.print("""
+                What type:
+                1. Food
+                2. Fragile
+                3. Hazardous
+                4. Luxury
+
+                Your choice: """);
+
+        int userChoice = this.input.nextInt();
+        SpecialType type;
+        switch (userChoice) {
+            case 1:
+                type = SpecialType.FOOD_ITEM;
+                break;
+            case 2:
+                type = SpecialType.FRAGILE_ITEM;
+                break;
+            case 3:
+                type = SpecialType.HAZARDOUS_ITEM;
+                break;
+            case 4:
+                type = SpecialType.LUXURY_ITEM;
+                break;
+
+            default:
+                return false;
+        }
+
+        Parcel newSpecialParcel = new SpecialParcel(weight, origin, destination, value, size, type);
+        return this.postalOffice.getSupervisor().getWearhouse().addParcel(newSpecialParcel);
+    }
+
+    private boolean addNewClient() {
+        System.out.println("---=== Registering new Client ===---\n");
+
+        System.out.print("Name: ");
+        String name = this.input.next();
+
+        System.out.print("Surname: ");
+        String surname = this.input.next();
+
+        Client newClient = new Client(name, surname);
+        return this.postalOffice.addClient(newClient);
+    }
+
+    private boolean addNewDrivers() {
+        System.out.println("---=== Registering new Driver ===---\n");
+
+        System.out.print("Name: ");
+        String name = this.input.next();
+
+        System.out.print("Surname: ");
+        String surname = this.input.next();
+
+        System.out.print("Max ammount of letters: ");
+        int maxLetters = this.input.nextInt();
+
+        System.out.print("Max weight (gr): ");
+        double maxWeight = this.input.nextDouble();
+
+        Driver newDriver = new Driver(name, surname, maxLetters, maxWeight);
+        return this.postalOffice.getSupervisor().addDriver(newDriver);
+    }
+
+    // Listing
+    public void printListMenu() {
+        System.out.printf("""
+
+
+
+                ---=== List ===---
+                1. Wearhouse Parcels
+                2. Client Parcels
+                3. Driver Parcels
+                4. Shiped Parcels
+                5. Clients
+                6. Drivers
+
+                0. Quit
+
+                Your choice: """);
+
+    }
+
+    public boolean handleListInput(int listUserInput) {
+        switch (listUserInput) {
+            case 1:
+                // Print Parcels
+                this.listParcels();
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 5:
+                // Print Clients
+                this.listClients();
+                break;
+            case 6:
+                // Print Drivers
+                this.listDrivers();
+                break;
+            case 0:
+                return false;
+
+            default:
+                return false;
+        }
+        this.confirm();
+        return true;
     }
 
     public void listParcels() {
@@ -227,6 +370,9 @@ public class UserConsole {
 
     }
 
+    // Assign
+
+    // Other
     public void printParcleByValue() {
 
         List<Parcel> parcels = this.postalOffice.getSupervisor().getWearhouse().getParcelList();

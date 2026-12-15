@@ -82,6 +82,12 @@ public class Supervisor {
             return false;
         }
 
+        if (!driver.acceptParcel(parcel)) {
+            return false;
+        }
+
+        this.wearhouse.removeParcelById(parcelId);
+
         return true;
 
     };
