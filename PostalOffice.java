@@ -1,17 +1,22 @@
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class PostalOffice {
 
-    private List<Client> clinetList = new ArrayList<>();
+    private BankAccount bankAccount;
+    private List<Client> clientList = new ArrayList<>();
     private Supervisor supervisor;
 
-    public PostalOffice(Supervisor supervisor) {
+    public PostalOffice(BankAccount bankAccount, List<Client> clientList, Supervisor supervisor){
+        this.bankAccount = bankAccount;
+        this.clientList = clientList;
         this.supervisor = supervisor;
     }
+    
 
     public List<Client> getClinetList() {
-        return List.copyOf(clinetList);
+        return List.copyOf(clientList);
     }
 
     public List<Parcel> getParcelList() {
@@ -29,12 +34,18 @@ public class PostalOffice {
     public boolean addClient(String name, String surname) {
         try {
             Client newClient = new Client(name, surname);
+            clientList.add(newClient);
         } catch (Exception e) {
             System.out.println("You fucked up " + e);
         }
 
         return true;
 
+    }
+
+     @Override
+    public String toString() {
+        return "Nth atm";
     }
 
 }
