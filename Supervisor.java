@@ -20,10 +20,6 @@ public class Supervisor {
         return List.copyOf(driverList);
     }
 
-    public List<Parcel> getParcelList() {
-        return this.wearhouse.getParcelList();
-    }
-
     public Wearhouse getWearhouse() {
         return wearhouse;
     }
@@ -88,10 +84,6 @@ public class Supervisor {
 
         return true;
 
-    };
-
-    public boolean addParcel(Parcel parcel) {
-        return this.wearhouse.addParcel(parcel);
     };
 
 }

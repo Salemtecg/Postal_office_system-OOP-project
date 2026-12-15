@@ -25,54 +25,82 @@ public class UserConsole {
 
     }
 
+    public void confirm() {
+        System.out.print("Press Enter to continue ...");
+        String c = this.input.nextLine();
+        c = this.input.nextLine();
+    }
+
     public void printMenu() {
         System.out.printf(
                 """
+
+
+
                         ---=== Menu ===---
 
-                        1. Add Parcel
-                        2. Add Client
-                        3. Add Driver
-                        4. List Parcels
-                        5. List Clients
-                        6. List Drivers
-                        7. Assign Parcel
-                        8. Ship Parcel
-                        9. View Statistics
+                        1. Add
+                        2. List
+                        3. Assign Parcel
+                        4. Ship Parcel
+                        5. View Statistics
 
                         0. Quit
-                        """);
-        System.out.print("Your Choice: ");
+                        Your Choice: """);
+    }
+
+    public void printAddMenu() {
+        System.out.printf("""
+
+
+
+                ---=== Add ===---
+                1. Parcel
+                2. Client
+                3. Driver
+
+                0. Quit
+
+                Your choice: """);
+
+    }
+
+    public void printListMenu() {
+        System.out.printf("""
+
+
+
+                ---=== List ===---
+                1. Parcels
+                2. Clients
+                3. Drivers
+
+                0. Quit
+
+                Your choice: """);
+
     }
 
     public boolean handleInput(int userInput) {
         boolean closeFlag = true;
-        System.out.println("\n\n");
 
         switch (userInput) {
             case 1:
-                // Add a parcel
-                this.addNewParcel();
+                this.printAddMenu();
+                int addUserInput = this.input.nextInt();
+                this.handleAddInput(addUserInput);
                 break;
             case 2:
+                this.printListMenu();
+                int listUserInput = this.input.nextInt();
+                this.handleListInput(listUserInput);
                 break;
             case 3:
                 break;
             case 4:
-                // List all parcels
-                this.listParcels();
                 break;
             case 5:
                 break;
-            case 6:
-                break;
-            case 7:
-                break;
-            case 8:
-                break;
-            case 9:
-                break;
-
             case 0:
                 closeFlag = false;
                 break;
@@ -83,6 +111,56 @@ public class UserConsole {
 
         return closeFlag;
     };
+
+    public boolean handleAddInput(int addUserInput) {
+        switch (addUserInput) {
+            case 1:
+                // Print Parcels
+                if (this.addNewParcel()) {
+                    System.out.println("Could not add Parcel!");
+                }
+                break;
+            case 2:
+                // Print Clients
+                this.listClients();
+                break;
+            case 3:
+                // Print Drivers
+                this.listDrivers();
+                break;
+            case 0:
+                return false;
+
+            default:
+                return false;
+        }
+        this.confirm();
+        return true;
+    }
+
+    public boolean handleListInput(int listUserInput) {
+        switch (listUserInput) {
+            case 1:
+                // Print Parcels
+                this.listParcels();
+                break;
+            case 2:
+                // Print Clients
+                this.listClients();
+                break;
+            case 3:
+                // Print Drivers
+                this.listDrivers();
+                break;
+            case 0:
+                return false;
+
+            default:
+                return false;
+        }
+        this.confirm();
+        return true;
+    }
 
     public boolean addNewParcel() {
         System.out.println("---=== Registering new Parcel ===---\n");
@@ -119,31 +197,45 @@ public class UserConsole {
         double length = this.input.nextDouble();
         Size size = new Size(width, height, length);
 
-        Parcel newParcel = new Parcel( weight, origin, destination, value, size);
-        return this.postalOffice.addParcel(newParcel);
+        Parcel newParcel = new Parcel(weight, origin, destination, value, size);
+        return this.postalOffice.getSupervisor().getWearhouse().addParcel(newParcel);
     }
 
     public void listParcels() {
-        List<Parcel> parcelList = this.postalOffice.getParcelList();
+        List<Parcel> parcelList = this.postalOffice.getSupervisor().getWearhouse().getParcelList();
         System.out.println("Showing " + parcelList.size() + " Parcels ...");
         for (Parcel parcel : parcelList) {
             System.out.println(parcel);
         }
     }
 
-    public void printParcleByValue(){
+    public void listClients() {
+        List<Client> clientList = this.postalOffice.getClinetList();
+        System.out.println("Showing " + clientList.size() + " Clients ...");
+        for (Client client : clientList) {
+            System.out.println(client);
+        }
 
-        List<Parcel> parcels  = this.postalOffice.getSupervisor().getWearhouse().getParcelList();
-        List<Parcel> sortedParcels = new  ArrayList <Parcel>(parcels);
+    }
+
+    public void listDrivers() {
+        List<Driver> driverList = this.postalOffice.getSupervisor().getDriverList();
+        System.out.println("Showing " + driverList.size() + " Drivers ...");
+        for (Driver driver : driverList) {
+            System.out.println(driver);
+        }
+
+    }
+
+    public void printParcleByValue() {
+
+        List<Parcel> parcels = this.postalOffice.getSupervisor().getWearhouse().getParcelList();
+        List<Parcel> sortedParcels = new ArrayList<Parcel>(parcels);
         Collections.sort(sortedParcels);
-
 
         for (Parcel parcel : sortedParcels) {
             System.out.println(parcel);
         }
-
-
-
 
     }
 

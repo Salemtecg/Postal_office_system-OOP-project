@@ -27,7 +27,8 @@ Four to eight classes. Leave out the console class and main.
 | Class         | What it is responsible for, in one sentence              |
 | ------------- | -------------------------------------------------------- |
 | PostOffice    | Adds and handles client list                             |
-| Wearehouse    | Adds parcels and delegates them to the divers            |
+| Supervisor    | Handles Driver list and delegates parcels to them        |
+| Warehouse     | Handles Parcels                                          |
 | BankAccount   | Handles withdrawals and deposits                         |
 | Parcel        | Holds data for a parcel and evaluates the shipping price |
 | SpecialParcel | Inherits from parcel and adds extra fees                 |
@@ -48,16 +49,12 @@ Four to eight classes. Leave out the console class and main.
 ## Menu
 
 At least four actions:
-1. List all Packages( Filters )
- 2. Add Client  
- 3. Add Package
- 4. Add Driver
- 5. Delegate Package ( assign to  driver)
- 6. Ship Package ( mark as completed )
- 7. List Clients
- 8. Refund
- 9. View Stats  
-10. Quit
+1. List
+ 2. Add 
+ 3. Assign Parcel 
+ 4. Ship Parcel 
+ 5. View Stats  
+ 6. Quit
 
 ## Sprint 2
 
@@ -65,6 +62,15 @@ What the finished program will do that this version will not, in one sentence:
 
 ## Who builds what first
 
-| Member | The part they build first |
-|--------|---------------------------|
-|        |                           |
+| Member | The part they build first                                               |
+| ------ | ----------------------------------------------------------------------- |
+| Marina | Parcel Class + Size + Address                                           |
+| Marina | SpecialParcel and Letter classes + SpecialType                          |
+| Marina | BankAccount class                                                       |
+| Marina | PostalOffice class                                                      |
+| Ernest | Person abstract class and Client + Driver                               |
+| Ernest | Wearhouse                                                               |
+| Ernest | Supervisor                                                              |
+| Ernest | UserConsole class                                                       |
+| Marina | printParcelsByValue() + printParcelByWeight() + printParcelByDelivery() |
+| Marina | printClientsByNumberOfParcels + printDriversByNumberOfParcels()         |
