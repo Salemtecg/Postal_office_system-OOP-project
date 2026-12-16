@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Client extends Person {
+public class Client extends Person implements Comparable <Client>{
 
     private List<String> parcelList = new ArrayList<>();
 
@@ -20,6 +20,10 @@ public class Client extends Person {
         return true;
     }
 
+    public List<String> getParcelList() {
+        return parcelList;
+    }
+
     @Override
     protected String generateId() {
         return "C" + zeroFill(avaliableIdCounter++, ID_MIN_LENGTH);
@@ -29,6 +33,17 @@ public class Client extends Person {
     public String toString() {
         return "Client (" + getId() + ") " + getName() + " " + getSurname() + ": " + this.parcelList.size()
                 + " total Parcels.";
+    }
+
+    @Override
+    public int compareTo(Client otherClient) {
+        if (parcelList.size() < otherClient.getParcelList().size()){
+            return -1;
+        }
+        if(parcelList.size() > otherClient.getParcelList().size()){
+            return 1;
+        }
+        return 0;
     }
 
 }

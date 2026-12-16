@@ -138,10 +138,8 @@ public class Parcel implements Comparable<Parcel> {
     // print all the inof about the class
     @Override
     public String toString() {
-        return "ID: " + this.id
-                + " Weight: " + this.weight
+        return  this.id 
                 + " Value: " + this.value
-                + " Size: " + this.size
                 + " From: " + this.origin
                 + " To: " + this.destination
                 + " parcel deliverd: " + this.delivered

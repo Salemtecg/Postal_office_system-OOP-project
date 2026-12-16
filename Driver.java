@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Driver extends Person {
+public class Driver extends Person implements Comparable <Driver> {
 
     private int maxLetters;
     private double maxWeight;
@@ -83,6 +83,18 @@ public class Driver extends Person {
         return super.getName() + " " + super.getSurname() + " (" + super.getId()
                 + ") Max Letters: " + getMaxLetters() + " Max Weight: " + getMaxWeight() + " "
                 + this.parcelList.size() + " Parcels";
+    }
+
+
+    @Override
+    public int compareTo(Driver otherDriver) {
+        if (parcelList.size() < otherDriver.getParcelList().size()){
+            return -1;
+        }
+        if(parcelList.size() > otherDriver.getParcelList().size()){
+            return 1;
+        }
+        return 0;
     }
 
 }
