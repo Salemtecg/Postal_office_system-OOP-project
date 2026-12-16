@@ -31,27 +31,11 @@ public class Wearhouse {
                 3,
                 new Size(30, 40, 50)));
 
-        parcelList.add(new Parcel(
-                344,
-                new Address("Albania", "Shkoder", "4001", "Rus", "456"),
-                new Address("Albania", "Elbasan", "3001", "Qender", "789"),
-                1,
-                new Size(10, 20, 30)));
+                parcelList.add(new Letter(
+                    new Address("Albania", "Tirana", "1001", "Niko Avrami", "23"),
+                    new Address("Albania", "Tirana", "1001", "Niko Avrami", "23")));
 
-        parcelList.add(new Parcel(
-                345,
-                new Address("Albania", "Vlore", "9402", "Lungomare", "567"),
-                new Address("Albania", "Tirana", "1004", "Don Bosko", "890"),
-                2,
-                new Size(25, 35, 45)));
-
-        parcelList.add(new Parcel(
-                346,
-                new Address("Albania", "Elbasan", "3002", "Bradashesh", "678"),
-                new Address("Albania", "Durres", "2003", "Spitalle", "901"),
-                1,
-                new Size(15, 30, 40)));
-
+                
     }
 
     public List<Parcel> getParcelList() {

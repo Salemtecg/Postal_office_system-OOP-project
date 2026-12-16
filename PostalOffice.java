@@ -10,6 +10,18 @@ public class PostalOffice {
     public PostalOffice(BankAccount bankAccount, Supervisor supervisor) {
         this.bankAccount = bankAccount;
         this.supervisor = supervisor;
+        this.clientList.add(new Client("Marina", "Shqau"));
+        this.clientList.add(new Client("Ernest", "Elezi"));
+
+        clientList.get(0).addParcelId("0");
+        clientList.get(0).addParcelId("1");
+
+        
+        clientList.get(1).addParcelId("2");
+        clientList.get(1).addParcelId("3");
+
+
+
     }
 
     public List<Client> getClinetList() {
@@ -26,11 +38,6 @@ public class PostalOffice {
 
         return true;
 
-    }
-
-    @Override
-    public String toString() {
-        return "Nth atm";
     }
 
 }
