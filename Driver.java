@@ -73,6 +73,35 @@ public class Driver extends Person implements Comparable <Driver> {
         return true;
     }
 
+    public Parcel findParcelById(String parcelId) {
+        for (Parcel parcel : parcelList) {
+            if (parcel.getId().equals(parcelId)) {
+                return parcel;
+            }
+        }
+        return null;
+    }
+
+    public boolean deliverParcel(String parcelId, Wearhouse wearhouse) {
+        if (parcelId == null || parcelId.isBlank()) {
+            return false;
+        }
+        Parcel parcel = findParcelById(parcelId);
+        if (parcel == null) {
+            return false;
+        }
+
+        if (!parcel.deliver()) {
+            return false;
+        }
+
+        wearhouse.addDeliveredParcel(parcel);
+        parcelList.remove(parcel);
+
+        return true;
+
+    }
+
     @Override
     protected String generateId() {
         return "D-" + super.zeroFill(avaliableIdCounter++, ID_MIN_LENGTH);

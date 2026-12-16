@@ -63,19 +63,26 @@ public class UserConsole {
                 this.handleListInput(listUserInput);
                 break;
             case 3:
+                if (!this.assignToDriver()) {
+                    System.out.println("Could not assign!");
+                }
                 break;
             case 4:
+                if (!this.shipParcel()) {
+                    System.out.println("Could not ship parcel!");
+                }
                 break;
             case 5:
                 break;
             case 0:
-                closeFlag = false;
-                break;
+                return false;
 
             default:
                 break;
+
         }
 
+        this.confirm();
         return closeFlag;
     };
 
@@ -132,7 +139,6 @@ public class UserConsole {
             default:
                 return false;
         }
-        this.confirm();
         return true;
     }
 
@@ -340,7 +346,6 @@ public class UserConsole {
             default:
                 return false;
         }
-        this.confirm();
         return true;
     }
 
@@ -362,6 +367,7 @@ public class UserConsole {
     }
 
     public void listDrivers() {
+
         List<Driver> driverList = this.postalOffice.getSupervisor().getDriverList();
         System.out.println("Showing " + driverList.size() + " Drivers ...");
         for (Driver driver : driverList) {
@@ -371,6 +377,68 @@ public class UserConsole {
     }
 
     // Assign
+
+    public boolean assignToDriver() {
+
+        listParcels();
+
+        System.out.print("\nParcel ID: ");
+        String parcelId = this.input.next();
+        Parcel selectedParcel = this.postalOffice.getSupervisor().getWearhouse().findParcel(parcelId);
+
+        if (selectedParcel == null) {
+            System.out.println("Parcel id is incorrect!");
+            return false;
+        }
+
+        List<Driver> avaliableDrivers = this.postalOffice.getSupervisor().getDriverList();
+
+        if (avaliableDrivers.size() == 0) {
+            System.out.println("No avaliable drivers that can take this parcel!");
+            return false;
+        }
+
+        for (Driver driver : avaliableDrivers) {
+            System.out.println(driver);
+        }
+
+        System.out.print("Driver ID: ");
+        String driverId = this.input.next();
+
+        return this.postalOffice.getSupervisor().assignParcel(parcelId, driverId);
+    }
+
+    // Ship
+
+    public boolean shipParcel() {
+
+        listDrivers();
+
+        System.out.print("\nDriver ID: ");
+        String driverId = this.input.next();
+        Driver selectedDriver = this.postalOffice.getSupervisor().findDriver(driverId);
+
+        if (selectedDriver == null) {
+            System.out.println("Driver id is incorrect!");
+            return false;
+        }
+
+        List<Parcel> avaliableParcels = selectedDriver.getParcelList();
+
+        if (avaliableParcels.size() == 0) {
+            System.out.println("No avaliable parcels that can be delivered!");
+            return false;
+        }
+
+        for (Parcel parcel : avaliableParcels) {
+            System.out.println(parcel);
+        }
+
+        System.out.print("Parcel ID: ");
+        String parcelId = this.input.next();
+
+        return selectedDriver.deliverParcel(parcelId, this.postalOffice.getSupervisor().getWearhouse());
+    }
 
     // Other
     public void printParcleByValue() {

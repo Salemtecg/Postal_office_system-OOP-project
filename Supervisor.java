@@ -10,6 +10,8 @@ public class Supervisor {
     public Supervisor(int maxEmployees, Wearhouse wearhouse) {
         this.maxEmployees = maxEmployees;
         this.wearhouse = wearhouse;
+
+        driverList.add(new Driver("Jef", "Bez", 30, 50000));
     }
 
     public int getMaxEmployees() {
@@ -18,6 +20,36 @@ public class Supervisor {
 
     public List<Driver> getDriverList() {
         return List.copyOf(driverList);
+    }
+
+    public List<Driver> getDriversWithoutMaxWeightReached(double addedWeight) {
+
+        List<Driver> driverList = new ArrayList<>();
+
+        for (Driver driver : driverList) {
+
+            System.out.println(driver);
+            System.out.println(addedWeight);
+
+            if (driver.getWeight() + addedWeight < driver.getMaxWeight()) {
+                driverList.add(driver);
+            }
+        }
+
+        return driverList;
+
+    }
+
+    public List<Driver> getDriversWithoutMaxLettersReached() {
+
+        List<Driver> driverList = new ArrayList<>();
+        for (Driver driver : driverList) {
+            if (driver.getWeight() + 10 < driver.getMaxWeight() && driver.getLetterCount() != driver.getMaxLetters()) {
+                driverList.add(driver);
+            }
+        }
+        System.out.println(driverList.size());
+        return driverList;
     }
 
     public Wearhouse getWearhouse() {
@@ -63,7 +95,7 @@ public class Supervisor {
     public Driver findDriver(String driverId) {
 
         for (Driver driver : driverList) {
-            if (driver.getId() == driverId) {
+            if (driver.getId().equals(driverId)) {
                 return driver;
             }
         }
@@ -83,6 +115,7 @@ public class Supervisor {
         }
 
         if (!driver.acceptParcel(parcel)) {
+            System.out.println("Driver did not accept parcel");
             return false;
         }
 
