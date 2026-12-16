@@ -73,6 +73,7 @@ public class UserConsole {
                 }
                 break;
             case 5:
+                this.printStatistics();
                 break;
             case 0:
                 return false;
@@ -145,6 +146,17 @@ public class UserConsole {
     public boolean addNewParcel() {
         System.out.println("---=== Registering new Parcel ===---\n");
 
+        this.listClients();
+        if (this.postalOffice.getClinetList().size() == 0) {
+            System.out.println("No clients registered!");
+            return false;
+        }
+        System.out.print("\nChose an ID: ");
+        Client selectedClient = this.postalOffice.getClientById(this.input.next());
+        if (selectedClient == null) {
+            return false;
+        }
+
         // Get the weight
         System.out.print("Weight (gr): ");
         double weight = this.input.nextDouble();
@@ -177,11 +189,23 @@ public class UserConsole {
         Size size = new Size(width, height, length);
 
         Parcel newParcel = new Parcel(weight, origin, destination, value, size);
+        selectedClient.addParcelId(newParcel.getId());
         return this.postalOffice.getSupervisor().getWearhouse().addParcel(newParcel);
     }
 
     public boolean addNewLetter() {
         System.out.println("---=== Registering new Letter ===---\n");
+
+        this.listClients();
+        if (this.postalOffice.getClinetList().size() == 0) {
+            System.out.println("No clients registered!");
+            return false;
+        }
+        System.out.print("\nChose an ID: ");
+        Client selectedClient = this.postalOffice.getClientById(this.input.next());
+        if (selectedClient == null) {
+            return false;
+        }
 
         this.input.nextLine();
         // Get the Origin
@@ -199,12 +223,26 @@ public class UserConsole {
         Address destination = new Address(destinationAddressParts[0], destinationAddressParts[1],
                 destinationAddressParts[2], destinationAddressParts[3], destinationAddressParts[4]);
 
+        this.input.nextLine();
+
         Parcel newLetter = new Letter(origin, destination);
+        selectedClient.addParcelId(newLetter.getId());
         return this.postalOffice.getSupervisor().getWearhouse().addParcel(newLetter);
     }
 
     public boolean addNewSpecialParcel() {
         System.out.println("---=== Registering new Special Parcel ===---\n");
+
+        this.listClients();
+        if (this.postalOffice.getClinetList().size() == 0) {
+            System.out.println("No clients registered!");
+            return false;
+        }
+        System.out.print("\nChose an ID: ");
+        Client selectedClient = this.postalOffice.getClientById(this.input.next());
+        if (selectedClient == null) {
+            return false;
+        }
 
         // Get the weight
         System.out.print("Weight (gr): ");
@@ -267,6 +305,7 @@ public class UserConsole {
         }
 
         Parcel newSpecialParcel = new SpecialParcel(weight, origin, destination, value, size, type);
+        selectedClient.addParcelId(newSpecialParcel.getId());
         return this.postalOffice.getSupervisor().getWearhouse().addParcel(newSpecialParcel);
     }
 
@@ -329,11 +368,15 @@ public class UserConsole {
                 this.listParcels();
                 break;
             case 2:
+                this.listClientParcels();
                 break;
             case 3:
+                this.listDriverParcels();
+                break;
+            case 4:
+                this.listShippedParcels();
                 break;
             case 5:
-                // Print Clients
                 this.listClients();
                 break;
             case 6:
@@ -372,6 +415,49 @@ public class UserConsole {
         System.out.println("Showing " + driverList.size() + " Drivers ...");
         for (Driver driver : driverList) {
             System.out.println(driver);
+        }
+
+    }
+
+    public void listClientParcels() {
+        this.listClients();
+        if (this.postalOffice.getClinetList().size() == 0) {
+            System.out.println("No clients registered!");
+            return;
+        }
+        System.out.println("\nChose an ID: ");
+        Client selectedClient = this.postalOffice.getClientById(this.input.next());
+        if (selectedClient == null) {
+            return;
+        }
+
+        for (String parcelId : selectedClient.getParcelList()) {
+            System.out.println(this.postalOffice.getSupervisor().getWearhouse().findParcel(parcelId));
+        }
+
+    }
+
+    public void listDriverParcels() {
+        this.listDrivers();
+        if (this.postalOffice.getSupervisor().getDriverList().size() == 0) {
+            System.out.println("No drivers registered!");
+            return;
+        }
+        System.out.println("\nChose an ID: ");
+        Driver selectedDriver = this.postalOffice.getSupervisor().getDriverById(this.input.next());
+        if (selectedDriver == null) {
+            return;
+        }
+
+        for (Parcel parcel : selectedDriver.getParcelList()) {
+            System.out.println(parcel);
+        }
+
+    }
+
+    public void listShippedParcels() {
+        for (Parcel parcel : this.postalOffice.getSupervisor().getWearhouse().getShippedParcelList()) {
+            System.out.println(parcel);
         }
 
     }
@@ -441,6 +527,20 @@ public class UserConsole {
     }
 
     // Other
+
+    public void printStatistics() {
+        System.out.printf("""
+                    Parcels in wearhouse : %d
+                    Shipped Parcels : %d
+                    Clients: %d
+                    Drivers: %d
+                """,
+                this.postalOffice.getSupervisor().getWearhouse().getParcelList().size(),
+                this.postalOffice.getSupervisor().getWearhouse().getShippedParcelList().size(),
+                this.postalOffice.getClinetList().size(),
+                this.postalOffice.getSupervisor().getDriverList().size());
+    }
+
     public void printParcleByValue() {
 
         List<Parcel> parcels = this.postalOffice.getSupervisor().getWearhouse().getParcelList();

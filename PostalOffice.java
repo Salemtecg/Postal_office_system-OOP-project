@@ -20,6 +20,15 @@ public class PostalOffice {
         return supervisor;
     }
 
+    public Client getClientById(String clientId) {
+        for (Client client : clientList) {
+            if (client.getId().equals(clientId)) {
+                return client;
+            }
+        }
+        return null;
+    }
+
     public boolean addClient(Client client) {
 
         this.clientList.add(client);

@@ -123,6 +123,15 @@ public class Supervisor {
 
         return true;
 
+    }
+
+    public Driver getDriverById(String driverId) {
+        for (Driver driver : driverList) {
+            if (driver.getId().equals(driverId)) {
+                return driver;
+            }
+        }
+        return null;
     };
 
 }
